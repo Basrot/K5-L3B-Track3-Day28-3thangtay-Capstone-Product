@@ -1,7 +1,7 @@
 """Additional product behavior checks, separate from the frozen lab tests."""
 import pytest
 
-from product import voice
+from product import receipt, voice
 
 
 @pytest.mark.parametrize('transcript, expected', [
@@ -20,3 +20,19 @@ def test_voice_slots_and_corrections(transcript, expected):
     assert out['ask_back'] is (expected is None)
     if expected is not None:
         assert out['evidence'] and out['evidence'] in transcript
+
+
+@pytest.mark.parametrize('raw, expected', [
+    ('28/11/2026', '2026-11-28'),
+    ('28-11-2026', '2026-11-28'),
+    ('2026-11-28', '2026-11-28'),
+    ('31-11-2026', None),
+    ('2026-02-30', None),
+    ('not-a-date', None),
+])
+def test_receipt_normalizes_or_asks_back(raw, expected):
+    bbox = [10, 20, 30, 40]
+    out = receipt.parse([{'text': f'Ngày giao: {raw}', 'bbox': bbox}])
+    assert out['delivered_date'] == expected
+    assert out['ask_back'] is (expected is None)
+    assert out['date_bbox'] == (bbox if expected else None)
