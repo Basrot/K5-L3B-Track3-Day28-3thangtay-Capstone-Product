@@ -5,11 +5,11 @@
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| Thiều Thế Ngọc | 2A202603788 | P1 + P3 | Kiểm thử và phân tích lỗi |
-| Trần Trọng Đức Tài | 2A202603732 | P2 + P5 | Đo lường, điều phối và nộp bài |
-| Nguyễn Gia Nam |2A202603761 | P4 | Sửa sản phẩm và chạy demo |
+| Thiều Thế Ngọc | 2202603788 | P1 + P3 | Kiểm thử và phân tích lỗi |
+| Trần Trọng Đức Tài | 2202603732 | P2 + P5 | Đo lường, điều phối và nộp bài |
+| Nguyễn Gia Nam | 2202603761 | P4 | Sửa sản phẩm và chạy demo |
 
-Trước phút 15, thay Người 1–3 bằng họ tên thật và điền MSHV chỉ gồm chữ số. Các số thứ tự bên dưới theo thứ tự dòng trong bảng.
+Cột MSHV dùng dạng chỉ gồm chữ số, theo cách chuẩn hóa của lệnh `run.py slice` (bỏ ký tự không phải chữ số). Tên tệp trong `submission/INDIVIDUAL/` dùng cùng mã này để `submit-check` tìm đúng hồ sơ. MSHV gốc `2A202603788`, `2A202603732`, `2A202603761` được giữ trong nội dung báo cáo cá nhân tương ứng. Các số thứ tự bên dưới theo thứ tự dòng trong bảng.
 
 ## Phần chính
 

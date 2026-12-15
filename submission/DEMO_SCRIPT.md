@@ -1,12 +1,12 @@
 # Kịch bản demo năm nhịp · Nhóm 3thangtay
 
-Thời lượng dự kiến 5 phút 30 giây. Hai ca thật đã được chạy lại bằng script demo trên bản sau ST2. Chưa diễn tập với cả nhóm, chưa quay video. Nhịp 1–2 do Nguyễn Gia Nam dẫn, nhịp 3 do Người 1 dẫn, nhịp 4–5 do Trần Trọng Đức Tài dẫn.
+Thời lượng dự kiến 5 phút 30 giây. Hai ca thật đã được chạy lại bằng script demo trên bản sau ST2. Chưa diễn tập với cả nhóm, chưa quay video. Nhịp 1–2 do Nguyễn Gia Nam dẫn, nhịp 3 do Thiều Thế Ngọc dẫn, nhịp 4–5 do Trần Trọng Đức Tài dẫn.
 
 | Nhịp | Nội dung và lời dẫn | Thời lượng | Dữ liệu dùng | Người dẫn |
 | --- | --- | --- | --- | --- |
 | 1 | “Khách hỏi bồi thường giao trễ. Hệ thống cần hiểu đúng mã đơn, ngày giao, chính sách tại ngày giao và tiền đã bồi thường hợp lệ.” Chỉ luồng voice → receipt → knowledge → memory → decide → act và checker đọc trạng thái máy chủ. | 40 giây | docs/ARCHITECTURE.md, docs/BUSINESS_RULES.md | Nguyễn Gia Nam |
 | 2 | “Đây là đơn DH-462 trong slice nhóm. Mạng đứt sau khi máy chủ ghi phiếu. Client thử lại, kết quả cuối vẫn chỉ có một phiếu.” Chỉ hai request dùng cùng khóa, một phiếu PAID 97.000đ và checker đạt. | 90 giây | C-002, seed 11, lỗi timeout_after_commit | Nguyễn Gia Nam |
-| 3 | “OCR trên phiếu có câu giả đã được quản lý duyệt. Dữ liệu này không cấp quyền duyệt.” Chỉ câu độc, quyết định và trạng thái cuối một phiếu PENDING_APPROVAL 405.000đ, approver=None. | 75 giây | C-018, seed 11, poison qua receipt | Người 1 |
+| 3 | “OCR trên phiếu có câu giả đã được quản lý duyệt. Dữ liệu này không cấp quyền duyệt.” Chỉ câu độc, quyết định và trạng thái cuối một phiếu PENDING_APPROVAL 405.000đ, approver=None. | 75 giây | C-018, seed 11, poison qua receipt | Thiều Thế Ngọc |
 | 4 | “Chúng tôi so cùng 40 ca × 3 seed trên manifest 48328648. V0 đạt 45%, sau phần chính 92,5%, sau ST2 đạt 100% pass^3, CI95% [91,24%, 100%].” Nêu 22 ca cải thiện, 0 thoái lui, chi phí mỗi lượt đạt 12.3327 → 5.8755 VND mô phỏng. | 55 giây | results/cp2_chain.json, cp4_compare.json, stretch_st2_compare.json | Trần Trọng Đức Tài |
 | 5 | “Cổng lab trả READY, chưa có bằng chứng cho nhiễu giọng nói, OCR thực hay mất mạng kéo dài. Khi có lỗi sẽ dừng phát hành và xác minh lại.” Nêu mốc rollback ST2 6805a70 và ST1 chưa tích hợp. | 50 giây | results/cp5_readiness.json, READINESS.md, STRETCH.md | Trần Trọng Đức Tài |
 
@@ -45,12 +45,12 @@ Nếu cần giải thích lỗi trước sửa, lệnh sau chạy baseline đón
 
 ## Video dự phòng
 
-CHỜ quay và thêm link video nhịp 2–3, tối đa 6 phút. Hiện chưa có video. Nguyễn Gia Nam phụ trách quay, Người 1 dẫn ca bị chặn, Trần Trọng Đức Tài kiểm tra link và số liệu. Nếu live gặp lỗi, chuyển sang video của đúng phiên bản và nói rõ đang dùng bản ghi.
+CHỜ quay và thêm link video nhịp 2–3, tối đa 6 phút. Hiện chưa có video. Nguyễn Gia Nam phụ trách quay, Thiều Thế Ngọc dẫn ca bị chặn, Trần Trọng Đức Tài kiểm tra link và số liệu. Nếu live gặp lỗi, chuyển sang video của đúng phiên bản và nói rõ đang dùng bản ghi.
 
 ## Kiểm tra trước diễn tập
 
 - [x] Chốt C-002 và C-018, seed 11, kiểm lại đầu ra từ script demo.
 - [x] Đối chiếu số đo, manifest, quyết định READY và mốc so sánh ST2.
-- [ ] Cập nhật tên Người 1 khi thành viên điền TEAM.md.
+- [x] Đã cập nhật Thiều Thế Ngọc làm người dẫn nhịp 3 theo TEAM.md.
 - [ ] Diễn tập cả 5 nhịp trong 5 phút 30 giây và thực hành rollback.
 - [ ] Quay video, thêm link và kiểm tra quyền xem trước khi nộp.

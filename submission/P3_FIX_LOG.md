@@ -40,5 +40,5 @@ python submission/demo_case.py --case-id C-018 --seed 11
 
 - Chưa có source capstone thật để làm ST1. Chưa tạo adapter hoặc nhận điểm ST1.
 - Chưa quay video demo và chưa diễn tập nhóm với người thật.
-- TEAM.md còn thiếu tên, MSHV của Người 1. Hai MSHV hiện có chứa chữ A, trong khi bộ đọc TEAM.md của lab yêu cầu toàn chữ số. Cần nhóm thống nhất cách ghi theo hướng dẫn lab để submit-check nhận đủ thành viên. Không thay mã học viên của người khác trong đợt sửa này.
+- TEAM.md đã có đủ ba thành viên. Mã dùng cho bộ kiểm và tên tệp cá nhân đã chuẩn hóa thành chữ số theo lệnh slice, giữ MSHV gốc trong từng báo cáo cá nhân.
 - Báo cáo cá nhân của Nam là bản nháp do Codex soạn từ bằng chứng đã chạy. Nam cần đọc, xác nhận và hiểu code để vấn đáp.

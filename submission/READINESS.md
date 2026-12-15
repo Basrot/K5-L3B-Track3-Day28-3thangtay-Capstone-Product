@@ -33,4 +33,4 @@
 
 ## Quyết định cổng
 
-READY theo results/cp5_readiness.json, G0–G7 đều đạt. Quyết định chỉ áp dụng bằng chứng lab. Hồ sơ nộp còn cần video và thông tin thành viên hợp lệ. Chưa triển khai ST1 vào capstone thật.
+READY theo results/cp5_readiness.json, G0–G7 đều đạt. Quyết định chỉ áp dụng bằng chứng lab. Thông tin thành viên và tên tệp cá nhân đã chuẩn hóa cho bộ kiểm. Hồ sơ nộp còn chờ video. Chưa triển khai ST1 vào capstone thật.

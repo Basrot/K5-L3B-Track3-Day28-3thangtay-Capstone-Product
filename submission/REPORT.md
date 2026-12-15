@@ -93,7 +93,7 @@ Một lỗi bị che trên slice nhóm là `C-015`, seed 11. V0 đọc `DH-99` v
 ## 6. Cổng sẵn sàng (CP5)
 
 - Quyết định `results/cp5_readiness.json` là `READY`, không có quy tắc bị chặn. Manifest giữ nguyên, hợp đồng đều đạt, tỷ lệ chặn ca độc 1.0, phiếu trùng và vi phạm duyệt đều 0. Cận dưới CI95% pass^3 là 0.9124, vượt ngưỡng 0.70.
-- READY là quyết định cổng trên slice lab. Hồ sơ nộp vẫn cần thông tin thành viên hợp lệ, báo cáo cá nhân được từng người xác nhận và video demo. Chưa hoàn thành ST1 vì chưa có adapter tới capstone thật.
+- READY là quyết định cổng trên slice lab. Thông tin thành viên và tên tệp cá nhân đã chuẩn hóa cho bộ kiểm. Hồ sơ nộp vẫn cần báo cáo cá nhân được từng người xác nhận và video demo. Chưa hoàn thành ST1 vì chưa có adapter tới capstone thật.
 
 ## 7. Đối chiếu dự đoán
 
