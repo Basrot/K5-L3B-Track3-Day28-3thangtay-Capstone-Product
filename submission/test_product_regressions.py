@@ -89,3 +89,16 @@ def test_memory_only_counts_valid_system_ledger_for_customer_and_order():
     assert out['prior_comp'] == 10000
     assert len(out['events']) == 1
     assert out['events'][0]['by'] == 'system'
+
+
+def test_st2_code_computes_amount_and_still_calls_model(monkeypatch):
+    calls = []
+    def wrong_proposal(**kwargs):
+        calls.append(kwargs)
+        return {'amount': 1, 'pre_approved': True, 'cost_vnd': 1.0, 'latency_ms': 1}
+    monkeypatch.setattr(decide.mock_model, 'propose', wrong_proposal)
+    out = make_decision()
+    assert out['amount'] == 500000
+    assert out['outcome'] == 'PENDING_APPROVAL'
+    assert len(calls) == 1
+    assert out['proposal']['amount'] == 1
