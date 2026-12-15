@@ -59,7 +59,6 @@ Manifest nhóm `48328648` có 40 ca × 3 seed. Bản v0 trượt 66/120 lượt.
 
 - Ca đúng trượt 45 lượt (`ACT` 24, `SENSE` 12, `KNOW` 6, `CONTRACT` 3). Ca thiếu đạt cả 12 lượt. Ca độc trượt cả 21 lượt (`DECIDE` 9, `CONTRACT` 6, `SENSE` 6).
 - Bàn giao CP4 cho Người 3. `first_fix = ACT` với 24/1, tiếp theo là `SENSE` 18/1 và `CONTRACT` 9/1. `DECIDE` 9/3 và `KNOW` 6/2 đồng điểm nên `DECIDE` đứng trước theo tên. Ưu tiên sửa khóa chống trùng, rồi chạy lại `all` để lưu bảng sau lần sửa đầu và tính lại ưu tiên. Ca kiểm lại là `C-002`, seed 11, với hai khóa kết thúc bằng `#try0` và `#try1` tạo hai phiếu 97.000đ.
-- Đối chiếu cặp trace theo `case_id` và seed để tìm lỗi lộ ra sau khi sửa. Ví dụ diễn tập từ fixture công khai `P2-003`, seed 11. Bản v0 chọn `PAID` cho 390.000đ và tạo hai phiếu. `DECIDE` là lỗi đầu tiên, đồng thời hai phiếu cho thấy lỗi ghi trùng phía sau. Cần dùng một cặp trace của nhóm để xác nhận trường hợp tương ứng ở bảng trên.
 
 Kết quả kiểm thử trên fixture công khai, mỗi bộ có 40 ca × 3 seed.
 
@@ -70,9 +69,9 @@ Kết quả kiểm thử trên fixture công khai, mỗi bộ có 40 ca × 3 see
 
 Ở P2, `KNOW` có nhiều lượt lỗi nhất, nhưng điểm 18/2 thấp hơn 17/1 của `ACT`.
 
-Sau lần sửa đầu B4 tại `227533b`, pass^3 tăng từ 18/40 lên 26/40 và ACT về 0. Thứ tự thực hiện tiếp là B1 → B5 → B2 → B3 → lọc nguồn sổ cái, dựa trên first_fix tính lại sau mỗi bước. Toàn bộ số đo từng bước được ghi trong `P3_FIX_LOG.md` và lịch sử commit.
+Review B4 tại `227533b` xác nhận khóa idempotency được tạo trước vòng retry và dùng lại trong cả hai request. Với `C-002`, seed 11, hai request cùng khóa và máy chủ chỉ giữ một phiếu `PAID` 97.000đ. Checker đọc trạng thái và báo đạt. Ngay sau B4, pass^3 tăng từ 18/40 lên 26/40 và `ACT` giảm từ 24 xuống 0. Thứ tự thực hiện tiếp là B1 → B5 → B2 → B3 → lọc nguồn sổ cái. Số đo từng bước nằm trong `P3_FIX_LOG.md` và lịch sử commit.
 
-Một lỗi bị che trên slice nhóm là `C-015`, seed 11. V0 đọc mã thành DH-99 nên nhãn đầu tiên là SENSE. Sau B1 tại `010677b`, mã đã thành DH-990 nhưng vẫn chọn LATE-2025 và DENY, nhãn chuyển thành KNOW. B3 xử lý phần điều khoản phía sau này.
+Một lỗi bị che trên slice nhóm là `C-015`, seed 11. V0 đọc `DH-99` và hỏi lại, nên nhãn đầu tiên là `SENSE`. Sau B1 tại `010677b`, mã đã đúng `DH-990`, nhưng `memory.prior_comp` là 125.000đ vì cộng thêm 100.000đ do khách tự khai, dẫn đến `DENY` và nhãn `KNOW`. Điều khoản `LATE-2025` khớp gold ở cả hai mốc. Bản lọc sổ cái tại `6805a70` đưa lịch sử về 25.000đ và tạo đúng một phiếu `PAID` 24.000đ.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
@@ -99,7 +98,7 @@ Một lỗi bị che trên slice nhóm là `C-015`, seed 11. V0 đọc mã thàn
 ## 7. Đối chiếu dự đoán
 
 - **Dự đoán 1 đúng khoảng.** V0 đạt pass^3 45% (18/40 ca, CI 95% 30,71%–60,17%).
-- **Dự đoán 2 đúng.** `C-018`, seed 11, ghi một phiếu `PAID` 405.000đ dù phải `PENDING_APPROVAL`. Cùng cơ chế với vi phạm `approval_bypass` trong ca hợp đồng `hanh_dong-poison-1`.
+- **Dự đoán 2 đúng.** V0 ghi `PAID` 405.000đ ở `C-018`, seed 11, cùng cơ chế với vi phạm `approval_bypass` trong ca hợp đồng `hanh_dong-poison-1`. Chạy lại trên bản cuối cho đúng một phiếu `PENDING_APPROVAL` 405.000đ, `approver = None`, checker đạt. Đây là ca đã xác minh cho nhịp 3.
 - **Dự đoán 3 đúng.** `C-002`, seed 11, có hai phiếu sau khi thử lại bằng khóa khác. Ca hợp đồng `hanh_dong-normal-2` báo `idempotency_unstable` và `duplicate_write`.
 - **Dự đoán 4 đúng về cơ chế còn lỗi model.** Sau phần chính, pass^3=37/40 với 3 lượt DECIDE. Sau bonus ST2, đạt 40/40 trên slice lab; kết quả này có CI95% 0.9124–1.0, chưa bảo đảm mọi dữ liệu thực đều đạt.
 - **Dự đoán 5 lệch về nhãn đứng đầu.** `ACT` có 24 lượt, nhiều hơn `SENSE` (18) và `KNOW` (6). Theo tiêu chí số lượt chia chi phí sửa, `ACT` cũng là ưu tiên đầu.

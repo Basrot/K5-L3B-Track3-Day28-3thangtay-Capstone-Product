@@ -10,7 +10,7 @@ Sau khi điền MSHV, đổi tên tệp thành `<MSHV>.md`.
 - CP1: triển khai `check_contract` và `contract_matrix` trong `starter/contracts.py`. Bộ test công khai có 59 ca đạt.
 - CP3: triển khai `normalize_date`, `tag_failure`, `failure_table`, `first_fix` và `failures_by_kind` trong `starter/attribution.py`. Bộ test công khai có 45 ca đạt.
 - Nhận manifest nhóm và kết quả chạy trọn chuỗi từ Người 2. Bàn giao bảng lỗi v0 theo nhãn, theo loại ca và tỷ lệ số lượt trên chi phí sửa cho Người 3 để chọn bản sửa đầu tiên.
-- Cần bổ sung họ tên, MSHV và SHA của commit chứa hai phần code trên.
+- Hai phần code nằm ở commit `3592f36`. Bảng quy lỗi v0 và ca demo dự kiến nằm ở `98c5834`. Đã review bản sửa ACT `227533b` và xác minh lại hai ca demo trên `5c82526`.
 
 ## 2. Lát cắt của tôi
 
@@ -30,7 +30,7 @@ Ví dụ đọc trace từ fixture công khai `P2-003`, seed 11. Ảnh chứa l�
 
 ## 4. Khai báo dùng AI
 
-Codex đọc repo, hỗ trợ triển khai CP1/CP3, chạy 104 test công khai và soạn bản nháp báo cáo, kịch bản, hồ sơ. Cần bổ sung phần tự kiểm của thành viên và kết quả đối chiếu trace nhóm sau CP4.
+Codex đọc repo, hỗ trợ triển khai CP1/CP3 và soạn bản nháp báo cáo, kịch bản, hồ sơ. Kết quả kiểm lại gồm 171 test công khai và hồi quy, cùng 120 lượt đạt trên manifest nhóm `48328648` sau ST2. Đối chiếu trace nhóm `C-002` và `C-018`, seed 11, xác nhận số phiếu và trạng thái duyệt. Khi có MSHV, bổ sung trace thuộc lát cắt cá nhân và phần tự kiểm của thành viên.
 
 ## 5. Bước tiếp theo
 

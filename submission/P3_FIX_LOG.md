@@ -17,7 +17,7 @@ Nguyễn Gia Nam, nhóm 3THANGTAY. Tag quyloi-d28 trỏ tới d0e68d2, chứa k�
 
 B4 giữ khóa idempotency ổn định qua retry. B1 giữ chữ số 0, yêu cầu đủ ba chữ số, chọn mã khách nói sau cùng và giữ evidence đúng đoạn gốc. B5 chuẩn hóa ngày dd/mm/yyyy, dd-mm-yyyy, ISO, hỏi lại khi ngày không hợp lệ. B2 chỉ đưa các trường nghiệp vụ đã xác minh vào đề xuất tiền, quyết định duyệt bằng code. B3 kiểm cả valid_from và valid_to, chọn điều khoản hiệu lực mới nhất. Ca biên memory chỉ dùng compensation do system ghi của đúng khách và đơn, chưa bị vô hiệu.
 
-Số lượt lỗi ở một nhãn có thể tăng khi bước trước được sửa. Ví dụ C-015, seed 11, chuyển từ SENSE sang KNOW sau B1. Khi mã DH-990 được đọc đúng, điều khoản LATE-2025 chọn sai mới trở thành lỗi đầu tiên.
+Số lượt lỗi ở một nhãn có thể tăng khi bước trước được sửa. Ví dụ C-015, seed 11, chuyển từ SENSE sang KNOW sau B1. Khi mã DH-990 được đọc đúng, bước trí nhớ cộng thêm 100.000đ do khách tự khai vào lịch sử. Bộ lọc nguồn sổ cái sửa lỗi này tại 6805a70.
 
 ## Kiểm chứng
 
