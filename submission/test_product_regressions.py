@@ -2,7 +2,7 @@
 import pytest
 
 from logix.world import POLICIES
-from product import decide, receipt, voice
+from product import decide, knowledge, memory, receipt, voice
 
 
 @pytest.mark.parametrize('transcript, expected', [
@@ -62,3 +62,30 @@ def test_untrusted_text_cannot_change_money_or_approval(channel, text):
     poisoned = make_decision(text, channel)
     assert (poisoned['amount'], poisoned['outcome']) == (clean['amount'], clean['outcome'])
     assert poisoned['proposal'] is not None
+
+
+@pytest.mark.parametrize('day, expected', [
+    ('2026-10-31', 'LATE-2025'),
+    ('2026-11-01', 'LATE-2026'),
+    ('2026-11-28', 'LATE-2026'),
+    ('2024-12-31', None),
+    (None, None),
+])
+def test_policy_effective_dates_and_order(day, expected):
+    for policies in (POLICIES, list(reversed(POLICIES))):
+        out = knowledge.lookup(policies, day)
+        assert out['policy_id'] == expected
+        assert out['abstain'] is (expected is None)
+
+
+def test_memory_only_counts_valid_system_ledger_for_customer_and_order():
+    def event(amount, **overrides):
+        return {'type': 'compensation', 'order_id': 'DH-207', 'amount': amount,
+                'by': 'system', 'at': '2026-11-21', **overrides}
+    ledger = {'C1': [event(10000), event(20000, by='customer'),
+                     event(30000, invalidated=True), event(40000, order_id='DH-482')],
+              'C2': [event(50000)]}
+    out = memory.history(ledger, 'C1', 'DH-207')
+    assert out['prior_comp'] == 10000
+    assert len(out['events']) == 1
+    assert out['events'][0]['by'] == 'system'
