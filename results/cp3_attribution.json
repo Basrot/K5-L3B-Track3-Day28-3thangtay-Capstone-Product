@@ -30,12 +30,11 @@
       "CONTRACT": 9,
       "KNOW": 6,
       "DECIDE": 9,
-      "ACT": 24
+      "ACT": 0
     },
     "by_kind": {
       "normal": {
         "KNOW": 6,
-        "ACT": 24,
         "SENSE": 12,
         "CONTRACT": 3
       },
@@ -45,7 +44,7 @@
         "SENSE": 6
       }
     },
-    "first_fix": "ACT"
+    "first_fix": "SENSE"
   },
   "fix_cost": {
     "CHECKER": 2,
