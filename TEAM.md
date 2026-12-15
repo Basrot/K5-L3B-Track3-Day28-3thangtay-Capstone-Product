@@ -5,7 +5,7 @@
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| Người 1 | | P1 + P3 | Kiểm thử và phân tích lỗi |
+| Thiều Thế Ngọc | 2A202603788 | P1 + P3 | Kiểm thử và phân tích lỗi |
 | Trần Trọng Đức Tài | 2A202603732 | P2 + P5 | Đo lường, điều phối và nộp bài |
 | Nguyễn Gia Nam |2A202603761 | P4 | Sửa sản phẩm và chạy demo |
 
