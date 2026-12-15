@@ -1,5 +1,7 @@
 # Phân tích sản phẩm trước CP4
 
+> Cập nhật sau triển khai. Tag quyloi-d28 đã xác minh ở d0e68d2. Các nghi vấn bên dưới được giữ làm hồ sơ ban đầu. B1–B5 và các ca biên đã được kiểm thử, sửa từng commit trên feature/product-hardening. Xem P3_FIX_LOG.md để biết bằng chứng và thứ tự sửa. Máy đã có Python portable trong .venv, bộ test cuối đạt 171/171, cổng READY. Các đoạn “chưa chạy” bên dưới mô tả trạng thái lúc rà soát ban đầu.
+
 Người phụ trách là Nguyễn Gia Nam (P4, Người 3). Rà soát ngày 15/12/2026 trên code local tại commit `7c4456f`.
 
 Tài liệu ghi nhận nghi vấn từ việc đọc code và đối chiếu đặc tả. Chưa chạy xác nhận bằng Python, chưa đo số ca lỗi trên slice nhóm, chưa xác định thứ tự sửa thực tế. Máy hiện có Python Launcher nhưng `py --list-paths` báo chưa có Python được cài đặt. Không chạy `all`, không sinh dữ liệu nhóm hay kết quả đánh giá trong đợt chuẩn bị này.
