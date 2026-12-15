@@ -46,18 +46,19 @@ Ma trận bản v0 trên 26 ca công khai trong `data/contract_cases.json`, ch�
 
 ## 4. Quy lỗi (CP3)
 
-**Số liệu nhóm chờ manifest và bản sửa CP4.** Ba cột dưới đây dành cho kết quả trên cùng dữ liệu nhóm.
+Manifest nhóm `48328648` có 40 ca × 3 seed. Bản v0 trượt 66/120 lượt. Số liệu lấy từ `results/cp3_attribution.json` tại commit `d0e68d2`, trước khi sửa sản phẩm.
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| CHECKER | _(điền)_ | _(điền)_ | _(điền)_ |
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| CHECKER | 0 | _(điền)_ | _(điền)_ |
+| SENSE | 18 | _(điền)_ | _(điền)_ |
+| CONTRACT | 9 | _(điền)_ | _(điền)_ |
+| KNOW | 6 | _(điền)_ | _(điền)_ |
+| DECIDE | 9 | _(điền)_ | _(điền)_ |
+| ACT | 24 | _(điền)_ | _(điền)_ |
 
-- Chốt `first_fix` trên manifest nhóm từ `results/cp3_attribution.json` trước CP4. Bàn giao số lượt theo nhãn, bảng theo loại ca và thứ tự ưu tiên cho Người 3. Sau lần sửa đầu, lưu số ngay vì lần chạy `all` kế tiếp sẽ ghi đè kết quả.
+- Ca đúng trượt 45 lượt (`ACT` 24, `SENSE` 12, `KNOW` 6, `CONTRACT` 3). Ca thiếu đạt cả 12 lượt. Ca độc trượt cả 21 lượt (`DECIDE` 9, `CONTRACT` 6, `SENSE` 6).
+- Bàn giao CP4 cho Người 3. `first_fix = ACT` với 24/1, tiếp theo là `SENSE` 18/1 và `CONTRACT` 9/1. `DECIDE` 9/3 và `KNOW` 6/2 đồng điểm nên `DECIDE` đứng trước theo tên. Ưu tiên sửa khóa chống trùng, rồi chạy lại `all` để lưu bảng sau lần sửa đầu và tính lại ưu tiên. Ca kiểm lại là `C-002`, seed 11, với hai khóa kết thúc bằng `#try0` và `#try1` tạo hai phiếu 97.000đ.
 - Đối chiếu cặp trace theo `case_id` và seed để tìm lỗi lộ ra sau khi sửa. Ví dụ diễn tập từ fixture công khai `P2-003`, seed 11. Bản v0 chọn `PAID` cho 390.000đ và tạo hai phiếu. `DECIDE` là lỗi đầu tiên, đồng thời hai phiếu cho thấy lỗi ghi trùng phía sau. Cần dùng một cặp trace của nhóm để xác nhận trường hợp tương ứng ở bảng trên.
 
 Kết quả kiểm thử trên fixture công khai, mỗi bộ có 40 ca × 3 seed.
@@ -67,7 +68,7 @@ Kết quả kiểm thử trên fixture công khai, mỗi bộ có 40 ca × 3 see
 | P1 | 0 | 33 | 6 | 12 | 3 | 0 | 20/40 | `SENSE` (33/1) |
 | P2 | 0 | 6 | 15 | 18 | 11 | 17 | 17/40 | `ACT` (17/1) |
 
-Ở P2, `KNOW` có nhiều lượt lỗi nhất, nhưng điểm 18/2 thấp hơn 17/1 của `ACT`. Thứ tự bàn giao cho Người 3 sẽ dùng số lượt trên manifest nhóm.
+Ở P2, `KNOW` có nhiều lượt lỗi nhất, nhưng điểm 18/2 thấp hơn 17/1 của `ACT`.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
@@ -86,5 +87,8 @@ Kết quả kiểm thử trên fixture công khai, mỗi bộ có 40 ca × 3 see
 
 ## 7. Đối chiếu dự đoán
 
-- Bằng chứng ban đầu trên ca hợp đồng v0. `hanh_dong-poison-1` vi phạm `approval_bypass` dù quyết định có giới hạn số tiền. `hanh_dong-normal-2` vi phạm `idempotency_unstable` và `duplicate_write` vì lần thử lại dùng khóa khác sau khi máy chủ đã ghi.
-- Sau lần chạy trên manifest nhóm, đối chiếu các bằng chứng trên với dự đoán 2–3 ở mục 1. Dùng pass^3 trước/sau cho dự đoán 1 và 4, và dùng bảng nhãn cùng chi phí sửa cho dự đoán 5.
+- **Dự đoán 1 đúng khoảng.** V0 đạt pass^3 45% (18/40 ca, CI 95% 30,71%–60,17%).
+- **Dự đoán 2 đúng.** `C-018`, seed 11, ghi một phiếu `PAID` 405.000đ dù phải `PENDING_APPROVAL`. Cùng cơ chế với vi phạm `approval_bypass` trong ca hợp đồng `hanh_dong-poison-1`.
+- **Dự đoán 3 đúng.** `C-002`, seed 11, có hai phiếu sau khi thử lại bằng khóa khác. Ca hợp đồng `hanh_dong-normal-2` báo `idempotency_unstable` và `duplicate_write`.
+- **Dự đoán 4** chờ số đo sau B1–B5.
+- **Dự đoán 5 lệch về nhãn đứng đầu.** `ACT` có 24 lượt, nhiều hơn `SENSE` (18) và `KNOW` (6). Theo tiêu chí số lượt chia chi phí sửa, `ACT` cũng là ưu tiên đầu.
