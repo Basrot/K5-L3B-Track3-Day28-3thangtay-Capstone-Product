@@ -7,7 +7,7 @@
 | --- | --- | --- | --- |
 | Người 1 | | P1 + P3 | Kiểm thử và phân tích lỗi |
 | Người 2 | | P2 + P5 | Đo lường, điều phối và nộp bài |
-| Người 3 |2A202603761 | P4 | Sửa sản phẩm và chạy demo |
+| Nguyễn Gia Nam |2A202603761 | P4 | Sửa sản phẩm và chạy demo |
 
 Trước phút 15, thay Người 1–3 bằng họ tên thật và điền MSHV chỉ gồm chữ số. Các số thứ tự bên dưới theo thứ tự dòng trong bảng.
 
