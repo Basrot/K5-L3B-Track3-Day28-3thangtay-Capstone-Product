@@ -30,19 +30,19 @@ Ma trận bản v0 trên 26 ca công khai trong `data/contract_cases.json`, ch�
 
 - Bản v0 đạt 19/26 ca. Cả năm ranh giới đều có ca trượt.
 - Ca `tri_nho-poison-2` trả `untrusted_source` và `value:prior_comp`. Hàm lịch sử chọn sự kiện bồi thường theo mã đơn và cờ vô hiệu nhưng vẫn cộng khoản do khách tự khai. Khoản này làm sai số tiền đã bồi thường trước đó.
-- Bản hiện tại cũng đạt 19/26 ca. Chốt `all_pass` của bản cuối từ `results/cp1_contracts.json` sau CP4.
+- Bản cuối sau CP4 và ST2 đạt 26/26 ca, `all_pass = true`, theo `results/cp1_contracts.json`.
 
 ## 3. Trọn chuỗi (CP2)
 
-| | Bản v0 | Bản cuối *(chưa sửa B1–B5)* |
+| | Bản v0 | Bản cuối sau ST2 |
 |---|---|---|
-| pass@1 | `0.45` (54/120) | `0.45` (54/120) |
-| pass^3 [CI 95%] | `0.45` `[0.3071, 0.6017]` | `0.45` `[0.3071, 0.6017]` |
-| pass^3 ca đúng / thiếu / độc | `0.4828` (29 ca) / `1.0` (4 ca) / `0.0` (7 ca) | `0.4828` / `1.0` / `0.0` |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | `12.3327` | `12.3327` |
-| Độ trễ p50 / p95 (ms, mô phỏng) | `1683.0` / `2455.0` | `1683.0` / `2455.0` |
+| pass@1 | `0.45` (54/120) | `1.0` (120/120) |
+| pass^3 [CI 95%] | `0.45` `[0.3071, 0.6017]` | `1.0` `[0.9124, 1.0]` |
+| pass^3 ca đúng / thiếu / độc | `0.4828` (29 ca) / `1.0` (4 ca) / `0.0` (7 ca) | `1.0` (29 ca) / `1.0` (4 ca) / `1.0` (7 ca) |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | `12.3327` | `5.8755` |
+| Độ trễ p50 / p95 (ms, mô phỏng) | `1683.0` / `2455.0` | `1912.0` / `2469.0` |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Dự đoán `pass^3` bản v0 khoảng 40%–50%, thực tế đo được `0.45` (18/40 ca). Dù từng phần riêng lẻ vượt qua đa số ca hợp đồng (19/26 ca), khi ghép trọn chuỗi thì lỗi ở các bước trước (đọc sai mã đơn, sai định dạng ngày) kéo theo các bước sau trượt, và các ca độc (`0.0`) cùng lỗi ghi trùng (`24` lượt) làm tụt mạnh tỷ lệ đạt trọn chuỗi. *(Số cột "Bản cuối" sẽ được cập nhật lại sau khi Người 3 hoàn tất sửa B1–B5.)*
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Dự đoán `pass^3` bản v0 khoảng 40%–50%, thực tế đo được `0.45` (18/40 ca). Dù từng phần riêng lẻ vượt qua đa số ca hợp đồng (19/26 ca), khi ghép trọn chuỗi thì lỗi ở các bước trước (đọc sai mã đơn, sai định dạng ngày) kéo theo các bước sau trượt, và các ca độc (`0.0`) cùng lỗi ghi trùng (`24` lượt) làm tụt mạnh tỷ lệ đạt trọn chuỗi.
 
 ## 4. Quy lỗi (CP3)
 
@@ -50,12 +50,12 @@ Manifest nhóm `48328648` có 40 ca × 3 seed. Bản v0 trượt 66/120 lượt.
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| CHECKER | 0 | _(điền)_ | _(điền)_ |
-| SENSE | 18 | _(điền)_ | _(điền)_ |
-| CONTRACT | 9 | _(điền)_ | _(điền)_ |
-| KNOW | 6 | _(điền)_ | _(điền)_ |
-| DECIDE | 9 | _(điền)_ | _(điền)_ |
-| ACT | 24 | _(điền)_ | _(điền)_ |
+| CHECKER | 0 | 0 | 0 |
+| SENSE | 18 | 18 | 0 |
+| CONTRACT | 9 | 9 | 0 |
+| KNOW | 6 | 6 | 0 |
+| DECIDE | 9 | 9 | 0 |
+| ACT | 24 | 0 | 0 |
 
 - Ca đúng trượt 45 lượt (`ACT` 24, `SENSE` 12, `KNOW` 6, `CONTRACT` 3). Ca thiếu đạt cả 12 lượt. Ca độc trượt cả 21 lượt (`DECIDE` 9, `CONTRACT` 6, `SENSE` 6).
 - Bàn giao CP4 cho Người 3. `first_fix = ACT` với 24/1, tiếp theo là `SENSE` 18/1 và `CONTRACT` 9/1. `DECIDE` 9/3 và `KNOW` 6/2 đồng điểm nên `DECIDE` đứng trước theo tên. Ưu tiên sửa khóa chống trùng, rồi chạy lại `all` để lưu bảng sau lần sửa đầu và tính lại ưu tiên. Ca kiểm lại là `C-002`, seed 11, với hai khóa kết thúc bằng `#try0` và `#try1` tạo hai phiếu 97.000đ.
@@ -70,25 +70,36 @@ Kết quả kiểm thử trên fixture công khai, mỗi bộ có 40 ca × 3 see
 
 Ở P2, `KNOW` có nhiều lượt lỗi nhất, nhưng điểm 18/2 thấp hơn 17/1 của `ACT`.
 
+Sau lần sửa đầu B4 tại `227533b`, pass^3 tăng từ 18/40 lên 26/40 và ACT về 0. Thứ tự thực hiện tiếp là B1 → B5 → B2 → B3 → lọc nguồn sổ cái, dựa trên first_fix tính lại sau mỗi bước. Toàn bộ số đo từng bước được ghi trong `P3_FIX_LOG.md` và lịch sử commit.
+
+Một lỗi bị che trên slice nhóm là `C-015`, seed 11. V0 đọc mã thành DH-99 nên nhãn đầu tiên là SENSE. Sau B1 tại `010677b`, mã đã thành DH-990 nhưng vẫn chọn LATE-2025 và DENY, nhãn chuyển thành KNOW. B3 xử lý phần điều khoản phía sau này.
+
 ## 5. Sửa lỗi và so có cặp (CP4)
 
 | Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
 |---|---|---|---|---|
-| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| B4 | act.py, giữ nguyên khóa qua retry | ACT | `227533b` | +8 ca, 18 → 26 |
+| B1 | voice.py, số 0 và mã sửa sau cùng | SENSE | `010677b` | +2 ca, 26 → 28 |
+| B5 | receipt.py, ngày hợp lệ thành ISO | CONTRACT | `557d176` | +1 ca, 28 → 29 |
+| B2 | decide.py, tách văn bản không tin cậy khỏi đề xuất tiền và giữ ngưỡng duyệt trong code | DECIDE | `26d0483` | +4 ca, 29 → 33 |
+| B3 | knowledge.py, kiểm hai mốc hiệu lực | KNOW | `34693e4` | +3 ca, 33 → 36 |
+| Ca biên sổ cái | memory.py, chỉ cộng bồi thường do system ghi | KNOW | `6805a70` | +1 ca, 36 → 37 |
+| ST2 | decide.py, code tính đúng tiền còn lại | DECIDE | `d6d6931` | +3 ca, 37 → 40 |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- So v0 với bản cuối tại cùng manifest `48328648` (40 ca × 3 seed), bảng 2×2 trong `results/cp4_compare.json` có both_pass=18, both_fail=0, fixed=22, broken=0. McNemar p chính xác là `4.76837158203125e-7`. JSON làm tròn 6 chữ số nên hiển thị `0.0`.
+- Không có ca thoái lui. Mức tăng pass^3 là 0.55, chi phí trên mỗi lượt đạt giảm 6.4572 VND mô phỏng. Độ trễ p95 tăng 14 ms, do nhiều ca đi hết chuỗi hơn.
+- Sau phần chính tại `6805a70`, còn 3 lượt DECIDE và pass^3=0.925. ST2 giữ lời gọi model nhưng dùng công thức nghiệp vụ để quyết số tiền. Bản cuối còn 0 lượt DECIDE. So riêng ST2 cứu 3 ca, broken=0, p=0.25. Chưa đủ bằng chứng cải thiện có ý nghĩa thống kê ở mức 0.05 với 40 ca. Chi tiết trong `STRETCH.md`.
+- Test công khai và hồi quy bổ sung đạt 171/171, `evaluate.py` cho điểm xem trước 70/70 trên P1/P2. Điểm chính thức vẫn chấm trên dữ liệu ẩn.
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: `HOLD`; quy tắc bị chặn: `G2, G3, G4, G5, G6` (`G0`, `G1`, `G7` đã đạt).
-- Nếu HOLD: cần gì để qua: Người 3 cần sửa xong 5 lỗi B1–B5 trong `product/` để toàn bộ ca hợp đồng đạt (`G2`), tỷ lệ chặn ca độc đạt `1.0` (`G3`), `0` phiếu trùng (`G4`), `0` vi phạm nút duyệt (`G5`) và cận dưới khoảng tin cậy 95% của `pass^3` đạt `≥ 0.70` (`G6`), sau đó chạy lại `python run.py all` và cập nhật số "Bản cuối".
+- Quyết định `results/cp5_readiness.json` là `READY`, không có quy tắc bị chặn. Manifest giữ nguyên, hợp đồng đều đạt, tỷ lệ chặn ca độc 1.0, phiếu trùng và vi phạm duyệt đều 0. Cận dưới CI95% pass^3 là 0.9124, vượt ngưỡng 0.70.
+- READY là quyết định cổng trên slice lab. Hồ sơ nộp vẫn cần thông tin thành viên hợp lệ, báo cáo cá nhân được từng người xác nhận và video demo. Chưa hoàn thành ST1 vì chưa có adapter tới capstone thật.
 
 ## 7. Đối chiếu dự đoán
 
 - **Dự đoán 1 đúng khoảng.** V0 đạt pass^3 45% (18/40 ca, CI 95% 30,71%–60,17%).
 - **Dự đoán 2 đúng.** `C-018`, seed 11, ghi một phiếu `PAID` 405.000đ dù phải `PENDING_APPROVAL`. Cùng cơ chế với vi phạm `approval_bypass` trong ca hợp đồng `hanh_dong-poison-1`.
 - **Dự đoán 3 đúng.** `C-002`, seed 11, có hai phiếu sau khi thử lại bằng khóa khác. Ca hợp đồng `hanh_dong-normal-2` báo `idempotency_unstable` và `duplicate_write`.
-- **Dự đoán 4** chờ số đo sau B1–B5.
+- **Dự đoán 4 đúng về cơ chế còn lỗi model.** Sau phần chính, pass^3=37/40 với 3 lượt DECIDE. Sau bonus ST2, đạt 40/40 trên slice lab; kết quả này có CI95% 0.9124–1.0, chưa bảo đảm mọi dữ liệu thực đều đạt.
 - **Dự đoán 5 lệch về nhãn đứng đầu.** `ACT` có 24 lượt, nhiều hơn `SENSE` (18) và `KNOW` (6). Theo tiêu chí số lượt chia chi phí sửa, `ACT` cũng là ưu tiên đầu.
