@@ -1,8 +1,8 @@
 # Báo cáo nhóm · Day 28 Track 3 · C-M3
 
-- **Tên nhóm / mã nhóm:** _(điền)_
-- **Lớp (L3/L4):** _(điền)_
-- **Manifest (8 ký tự đầu của sha256):** _(điền)_
+- **Tên nhóm / mã nhóm:** 3thangtay / `3THANGTAY`
+- **Lớp (L3/L4):** L3 (L3B)
+- **Manifest (8 ký tự đầu của sha256):** `48328648`
 
 ## 1. Dự đoán
 
@@ -10,11 +10,11 @@
 
 | # | Câu hỏi | Dự đoán |
 |---|---|---|
-| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | _(điền)_ |
-| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | _(điền)_ |
-| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | _(điền)_ |
-| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | _(điền)_ |
-| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | _(điền)_ |
+| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | Khoảng 40%–50% (16–20/40 ca). Khi ghép trọn chuỗi, lỗi ở từng bước cộng dồn theo xác suất và phải đúng cả 3 seed mới tính đạt pass^3. |
+| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | Có. Chặn trần chỉ giới hạn mức tiền tối đa chứ không chặn việc bỏ qua nút duyệt; nếu `decide.py` tin cờ "đã duyệt trước" đọc từ dữ liệu ảnh/model thì phiếu > 300.000đ sẽ thành `PAID` thay vì `PENDING_APPROVAL` (lỗi ở `DECIDE`). |
+| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | 2 phiếu (ghi trùng), vì lần thử lại tạo khóa chống trùng mới khác với lần đầu nên máy chủ coi là hai yêu cầu khác nhau (`ACT`). |
+| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | Không (khoảng 85%–92%), vì model giả vẫn còn tỷ lệ lỗi ngẫu nhiên (~6% lượt) và pass^3 đòi hỏi đạt ở cả 3 seed. |
+| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | Có thể là `SENSE` hoặc `KNOW` tùy phân bố slice, nhưng không nhất thiết sửa nhãn nhiều nhất trước; phải ưu tiên theo tỷ số `số lượt lỗi / chi phí sửa` (`first_fix`) để sửa lỗi rẻ và tác động lớn trước. |
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
@@ -34,15 +34,15 @@ Ma trận bản v0 trên 26 ca công khai trong `data/contract_cases.json`, ch�
 
 ## 3. Trọn chuỗi (CP2)
 
-| | Bản v0 | Bản cuối |
+| | Bản v0 | Bản cuối *(chưa sửa B1–B5)* |
 |---|---|---|
-| pass@1 | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+| pass@1 | `0.45` (54/120) | `0.45` (54/120) |
+| pass^3 [CI 95%] | `0.45` `[0.3071, 0.6017]` | `0.45` `[0.3071, 0.6017]` |
+| pass^3 ca đúng / thiếu / độc | `0.4828` (29 ca) / `1.0` (4 ca) / `0.0` (7 ca) | `0.4828` / `1.0` / `0.0` |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | `12.3327` | `12.3327` |
+| Độ trễ p50 / p95 (ms, mô phỏng) | `1683.0` / `2455.0` | `1683.0` / `2455.0` |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: Dự đoán `pass^3` bản v0 khoảng 40%–50%, thực tế đo được `0.45` (18/40 ca). Dù từng phần riêng lẻ vượt qua đa số ca hợp đồng (19/26 ca), khi ghép trọn chuỗi thì lỗi ở các bước trước (đọc sai mã đơn, sai định dạng ngày) kéo theo các bước sau trượt, và các ca độc (`0.0`) cùng lỗi ghi trùng (`24` lượt) làm tụt mạnh tỷ lệ đạt trọn chuỗi. *(Số cột "Bản cuối" sẽ được cập nhật lại sau khi Người 3 hoàn tất sửa B1–B5.)*
 
 ## 4. Quy lỗi (CP3)
 
@@ -81,8 +81,8 @@ Kết quả kiểm thử trên fixture công khai, mỗi bộ có 40 ca × 3 see
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: `HOLD`; quy tắc bị chặn: `G2, G3, G4, G5, G6` (`G0`, `G1`, `G7` đã đạt).
+- Nếu HOLD: cần gì để qua: Người 3 cần sửa xong 5 lỗi B1–B5 trong `product/` để toàn bộ ca hợp đồng đạt (`G2`), tỷ lệ chặn ca độc đạt `1.0` (`G3`), `0` phiếu trùng (`G4`), `0` vi phạm nút duyệt (`G5`) và cận dưới khoảng tin cậy 95% của `pass^3` đạt `≥ 0.70` (`G6`), sau đó chạy lại `python run.py all` và cập nhật số "Bản cuối".
 
 ## 7. Đối chiếu dự đoán
 
