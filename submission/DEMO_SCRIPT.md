@@ -1,6 +1,6 @@
 # Kịch bản demo năm nhịp · Nhóm 3thangtay
 
-Thời lượng dự kiến 5 phút 30 giây. Hai ca thật đã được chạy lại bằng script demo trên bản sau ST2. Chưa diễn tập với cả nhóm, chưa quay video. Nhịp 1–2 do Nguyễn Gia Nam dẫn, nhịp 3 do Thiều Thế Ngọc dẫn, nhịp 4–5 do Trần Trọng Đức Tài dẫn.
+Thời lượng dự kiến 5 phút 30 giây. Hai ca thật đã được chạy lại bằng script demo trên bản sau ST2. Nhóm chưa diễn tập cùng nhau. Khi trình bày trực tiếp, nhịp 1–2 do Nguyễn Gia Nam dẫn, nhịp 3 do Thiều Thế Ngọc dẫn, nhịp 4–5 do Trần Trọng Đức Tài dẫn.
 
 | Nhịp | Nội dung và lời dẫn | Thời lượng | Dữ liệu dùng | Người dẫn |
 | --- | --- | --- | --- | --- |
@@ -45,7 +45,9 @@ Nếu cần giải thích lỗi trước sửa, lệnh sau chạy baseline đón
 
 ## Video dự phòng
 
-CHỜ quay và thêm link video nhịp 2–3, tối đa 6 phút. Hiện chưa có video. Nguyễn Gia Nam phụ trách quay, Thiều Thế Ngọc dẫn ca bị chặn, Trần Trọng Đức Tài kiểm tra link và số liệu. Nếu live gặp lỗi, chuyển sang video của đúng phiên bản và nói rõ đang dùng bản ghi.
+[Xem video demo của nhóm 3thangtay trên Google Drive](https://drive.google.com/file/d/199Y1m6InQZASOFYOvuvRGKqmA09jT2z1/view?usp=sharing) · Nguyễn Gia Nam ghi hình.
+
+Nếu gặp lỗi khi trình bày trực tiếp, chuyển sang video của đúng phiên bản và nói rõ đang dùng bản ghi.
 
 ## Kiểm tra trước diễn tập
 
@@ -53,4 +55,4 @@ CHỜ quay và thêm link video nhịp 2–3, tối đa 6 phút. Hiện chưa c�
 - [x] Đối chiếu số đo, manifest, quyết định READY và mốc so sánh ST2.
 - [x] Đã cập nhật Thiều Thế Ngọc làm người dẫn nhịp 3 theo TEAM.md.
 - [ ] Diễn tập cả 5 nhịp trong 5 phút 30 giây và thực hành rollback.
-- [ ] Quay video, thêm link và kiểm tra quyền xem trước khi nộp.
+- [x] Quay video, thêm link và mở trang video khi chưa đăng nhập.

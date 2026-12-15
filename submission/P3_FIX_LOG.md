@@ -39,6 +39,6 @@ python submission/demo_case.py --case-id C-018 --seed 11
 ## Phần còn cần phối hợp
 
 - Chưa có source capstone thật để làm ST1. Chưa tạo adapter hoặc nhận điểm ST1.
-- Chưa quay video demo và chưa diễn tập nhóm với người thật.
+- Nam đã quay video và thêm [link dự phòng](DEMO_SCRIPT.md#video-dự-phòng). Nhóm chưa diễn tập cùng nhau.
 - TEAM.md đã có đủ ba thành viên. Mã dùng cho bộ kiểm và tên tệp cá nhân đã chuẩn hóa thành chữ số theo lệnh slice, giữ MSHV gốc trong từng báo cáo cá nhân.
 - Báo cáo cá nhân của Nam là bản nháp do Codex soạn từ bằng chứng đã chạy. Nam cần đọc, xác nhận và hiểu code để vấn đáp.
